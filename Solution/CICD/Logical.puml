@@ -1,0 +1,13 @@
+@startuml
+
+package "CICD" {
+  interface "CICD" {
+  }
+}
+
+CLI ()-- "CICD"
+"REST API" ()-- "CICD"
+"Web Portal" ()-- "CICD"
+
+
+@enduml
