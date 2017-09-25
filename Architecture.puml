@@ -17,9 +17,12 @@ CICD -> Registry
 "Dev Cloud" --> Registry
 "Test Cloud" --> Registry
 "Production Cloud" --> Registry
-Registry ..> Storage
-CICD ..> Storage
-
+Registry -- Storage
+CICD -- Storage
+CICD .. "Local Cloud"
+CICD .. "Dev Cloud"
+CICD .. "Test Cloud"
+CICD .. "Production Cloud"
 
 @enduml
 
