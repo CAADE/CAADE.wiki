@@ -2,15 +2,22 @@
 
 skinparam packageStyle rect
 
-package caade {
-package "CICD" #aaffff { }
-package "Storage" #ffffaa { }
-package "Registry" #aaffaa { }
-package "Local Cloud" #ffaaaa { }
-package "Dev Cloud" #ffaaaa { }
-package "Test Cloud" #ffaaaa { }
-package "Production Cloud" #ffaaaa { }
+package caade #dddddd {
+    package Portal #FFc584 { }
+    package "CICD" #aaffff { }
+    package "Storage" #ffffaa { }
+    package "Registry" #aaffaa { }
+    package "Cloud" <<Cloud>> #ffffff {
+        package "Local Cloud" #ffaaaa { }
+        package "Dev Cloud" #ffaaaa { }
+        package "Test Cloud" #ffaaaa { }
+        package "Production Cloud" #ffaaaa { }
+    }
 }
+
+Portal - CICD
+Portal - Registry
+Portal - Cloud
 
 CICD -> Registry
 "Local Cloud" --> Registry

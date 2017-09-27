@@ -16,7 +16,7 @@ _Description_
 
 _Description_
 
-![Image](./Solution/Logical.png)
+![Image](./Architecture.png)
 
 _Systems_
 
