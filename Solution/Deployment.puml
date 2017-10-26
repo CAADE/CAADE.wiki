@@ -1,16 +1,5 @@
 @startuml
 
-package  caade {
-  cloud cloud1i
-  node node1
-  artifact artifact1
-  storage objectStore
-  database db1
-  folder folder1
-}
-
-@startuml
-
 package caade #dddddd {
     interface WebUI
     interface REST
@@ -65,6 +54,4 @@ master <-- GitHub
 Portal -- CICD
 Portal -- Registry
 Local --> GitHub
-@enduml
-
 @enduml
