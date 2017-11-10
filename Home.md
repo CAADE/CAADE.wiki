@@ -22,7 +22,7 @@ _Systems_
 
 ## Process Architecture
 
-![Image](./Solution/Processs.png)
+![Image](./Solution/Process.png)
 
 ## Deployment model
 

@@ -1,0 +1,6 @@
+@startuml
+:Developer: as Dev
+(Manage Applications) as MA
+
+Dev -> MA
+@enduml

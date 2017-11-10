@@ -22,7 +22,7 @@ _Systems_
 
 ## Process Architecture
 
-![Image](./Solution/Processs.png)
+![Image](./Solution/Process.png)
 
 ## Deployment model
 
@@ -90,7 +90,7 @@ On node[0-4] start the salt-minions
 node1# sudo salt-minion
 ```
 or in the background with the -d flag
-```angular2html
+```
 node1# sudo salt-minion -d
 ```
 now go back to node0 and accept the minions into the salt stack
@@ -149,7 +149,7 @@ node0# sudo gluster peer probe node4
 ```
 
 Now you can add volumes to the gluster cluster
-```angular2html
+```
 node0# salt "*" cmd.run "mkdir -d /data/gluster/gvol0"
 node0# sudo gluster volume create gvol0 replica 2 node1:/data/gluster/gvol0 node2:/data/gluster/gvol0
 node0# sudo gluster volume start gvol0
