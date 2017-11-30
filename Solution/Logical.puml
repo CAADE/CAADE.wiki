@@ -7,6 +7,7 @@ package caade #dddddd {
     package "CICD" #aaffff { }
     package "Storage" #ffffaa { }
     package "Registry" #aaffaa { }
+    package "SCM" #aaffff { }
     package "Cloud" <<Cloud>> #ffffff {
         package "Local Cloud" #ffaaaa { }
         package "Dev Cloud" #ffaaaa { }
@@ -15,6 +16,7 @@ package caade #dddddd {
     }
 }
 
+CICD - SCM
 Portal - CICD
 Portal - Registry
 Portal - Cloud

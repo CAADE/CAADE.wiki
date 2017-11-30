@@ -6,18 +6,22 @@ skinparam usecase {
   BackgroudnColor #ffffaa
   BackgroundColor<<Main>> #aaffff
 }
-actor :User: <<Person>>
-actor :SubSystem: <<Person>>
+actor :Developer: as Dev
+actor :SCM:
 
 
-rectangle "CICD" {
-UseCase UC1 <<Main>> as "Use Case1"
-UseCase UC2  as "Use Case2"
+rectangle "CICD" #aaffaa {
+UseCase UC1 as "Test Application"
+UseCase UC2 as "Test MicroService"
+UseCase UC3 as "Build Project"
+UseCase UC4 as "Define Pipeline"
 
 
-User --> UC1
-UC1 --> UC2
-UC2 --> SubSystem
+Dev --> UC1
+Dev --> UC2
+Dev --> UC3
+Dev --> UC4
+UC3 --> SCM
 }
 
 @enduml

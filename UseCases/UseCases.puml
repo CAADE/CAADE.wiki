@@ -1,6 +1,26 @@
 @startuml
-:Developer: as Dev
-(Manage Applications) as MA
 
-Dev -> MA
+:Developer: as Dev
+:Common Cloud Core: as C3
+:SCM: as SCM
+
+rectangle CAADE {
+    (Create Application) as CA
+    (Create MicroService) as CM
+    (Create Project) as CP
+    (Debug Application) as DA
+    (Debug MicroService) as DM
+    (Deploy Application) as DpA
+    (Deploy MicroService) as DpM
+    (Modify Code) as MC
+    (Publish Application) as PA
+    (Publish MicroService) as PM
+    (Test Application) as TA
+    (Test MicroService) as TM
+}
+
+Dev --> CAADE
+CAADE --> C3
+MC --> SCM
+
 @enduml
