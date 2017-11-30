@@ -1,9 +1,9 @@
 @startuml
-|actorName|
+|Developer|
 start
 |#ffffaa|caade|
-:activity1;
-|actor2|
-:activity2;
+:Modify Code;
+:Checkin Code;
+:Build Project;
 stop
 @enduml
