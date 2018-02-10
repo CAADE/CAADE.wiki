@@ -176,3 +176,65 @@ There is a great blog on how to generically set this up [here](http://btmiller.c
 
 1. Using Salt Stack install 
 1. Test Docker Swarm Installation
+
+### Jenkins Configuration
+
+Install the following plugins
+1. Self-Organizing Swarm Plug-in Modules
+
+### Registry Configuration
+An RSA keey is needed for the local Docker Registry. This can be done with OpenSSL.
+The docker=compose.yaml file for the deployment of CAADE stores two secrets for the registry: the domain.key 
+and domain.cert. 
+```
+secrets:
+ registry-v1-cert:
+    file: ./registry_certs/domain.cert
+  registry-v1-key:
+    file: ./registry_certs/domain.key
+```
+So we need to generate the key and cert in a ./registry_certs directory in the same path of where you run the stack
+deploy command. so you will need to create a directory named registry_certs and then run the openssl command.
+```
+# mkdir registry_certs
+# openssl req -newkey rsa:4096 -nodes -sha256 -keyout registry_certs/domain.key \
+ -x509 -days 356 -out registry_certs/domain.cert
+Generating a 4096 bit RSA private key
+.......................++
+...............................................................................................................................................++
+writing new private key to 'registry_certs/domain.key'
+-----
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]:US
+State or Province Name (full name) [Some-State]: CA
+Locality Name (eg, city) []: 
+Organization Name (eg, company) [Internet Widgits Pty Ltd]: 
+Organizational Unit Name (eg, section) []:
+Common Name (e.g. server FQDN or YOUR name) []: <registry server> 
+Email Address []:
+
+```
+
+Now that the keys are created and put into a directory that the docker compose file references and put into the secrets
+docker will now know where to find the keys and certs to launch a secure private repository. Make sure that you access
+the registry through the same name specified in the key generation <registry server>. Ideally this would be a common name
+that all clients can access through exposure of the ports through the docker stack deploy. Such as the docker swarm node
+machine.
+
+### Deploying the stack of services
+Now that the environment is set up. You can now deploy the stack to your cluster of machines. You will need to:
+1. Get the latest release from github.
+1. Copy the registry_certs to the deploy directory. For the local private Registry.
+1. Deploy the stack to docker.
+```
+# git clone http://github.com/CAADE/CAADE
+# cd deploy
+# cp -r <registry_certs> ./registry_certs 
+# docker stack deploy --compose-file production/docker-compose.yaml caade
+```

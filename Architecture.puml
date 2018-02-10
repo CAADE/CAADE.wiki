@@ -1,17 +1,20 @@
 @startuml
 
 skinparam packageStyle rect
+skinparam handwritten true
+skinparam defaultFontName BasicHand
+skinparam defaultFontSize 20
 
-package caade #dddddd {
-    package Portal #FFc584 { }
+package caade {
+    package Portal goldenrod { }
     package "CICD" #aaffff { }
     package "Storage" #ffffaa { }
     package "Registry" #aaffaa { }
-    package "Cloud" <<Cloud>> #ffffff {
-        package "Local Cloud" #ffaaaa { }
-        package "Dev Cloud" #ffaaaa { }
-        package "Test Cloud" #ffaaaa { }
-        package "Production Cloud" #ffaaaa { }
+    package "Cloud" #eee {
+        package "Local Cloud" #ccc { }
+        package "Dev Cloud" #ccc { }
+        package "Test Cloud" #ccc { }
+        package "Production Cloud" #ccc { }
     }
 }
 

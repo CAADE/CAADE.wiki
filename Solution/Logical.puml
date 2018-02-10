@@ -1,6 +1,7 @@
 @startuml
 
 skinparam packageStyle rect
+skinparam handwritten true
 
 package caade #dddddd {
     package Portal #FFc584 { }
@@ -8,7 +9,7 @@ package caade #dddddd {
     package "Storage" #ffffaa { }
     package "Registry" #aaffaa { }
     package "SCM" #aaffff { }
-    package "Cloud" <<Cloud>> #ffffff {
+    package "Cloud" #ffffff {
         package "Local Cloud" #ffaaaa { }
         package "Dev Cloud" #ffaaaa { }
         package "Test Cloud" #ffaaaa { }
