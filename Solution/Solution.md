@@ -184,15 +184,10 @@ Install the following plugins
 
 ### Registry Configuration
 An RSA keey is needed for the local Docker Registry. This can be done with OpenSSL.
-The docker=compose.yaml file for the deployment of CAADE stores two secrets for the registry: the domain.key 
-and domain.cert. 
-```
-secrets:
- registry-v1-cert:
-    file: ./registry_certs/domain.cert
-  registry-v1-key:
-    file: ./registry_certs/domain.key
-```
+The docker=compose.yaml file for the deployment of CAADE stores in volumes that are monunted
+into the conainter. The domain.key and domain.cert files should be accessible.
+
+#### Generating the openssl certs.
 So we need to generate the key and cert in a ./registry_certs directory in the same path of where you run the stack
 deploy command. so you will need to create a directory named registry_certs and then run the openssl command.
 ```
@@ -227,6 +222,18 @@ the registry through the same name specified in the key generation <registry ser
 that all clients can access through exposure of the ports through the docker stack deploy. Such as the docker swarm node
 machine.
 
+#### Putting the certs in each Client
+Using the CAADE configuration we put the domain.cert in the /etc/docker/certs.d directory.
+Specifically we need to put the domain.cert into the /etc/docker/certs.d/<registry_address>/ca.cert.
+In order to do this simply we need to put the domain.cert in a mounted filesystem and using salt to update docker client.
+This will make it so every node in the docker swarm can access the local private repository.
+```
+cp -r ./registry-certs /mnt/registry/registry-certs
+salt "*" run.cmd "mkdir -p /etc/docker/certs.d/node0:5000"
+salt "*" run.cmd "cp /mnt/registry/registry-certs/domain.cert /etc/docker/certs.d/node0:5000/ca.crt"
+salt "*" run.cmd "service docker restart"
+```
+
 ### Deploying the stack of services
 Now that the environment is set up. You can now deploy the stack to your cluster of machines. You will need to:
 1. Get the latest release from github.
@@ -238,3 +245,4 @@ Now that the environment is set up. You can now deploy the stack to your cluster
 # cp -r <registry_certs> ./registry_certs 
 # docker stack deploy --compose-file production/docker-compose.yaml caade
 ```
+
