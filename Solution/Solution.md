@@ -229,9 +229,9 @@ In order to do this simply we need to put the domain.cert in a mounted filesyste
 This will make it so every node in the docker swarm can access the local private repository.
 ```
 cp -r ./registry-certs /mnt/registry/registry-certs
-salt "*" run.cmd "mkdir -p /etc/docker/certs.d/node0:5000"
-salt "*" run.cmd "cp /mnt/registry/registry-certs/domain.cert /etc/docker/certs.d/node0:5000/ca.crt"
-salt "*" run.cmd "service docker restart"
+salt "*" cmd.run "mkdir -p /etc/docker/certs.d/node0:5000"
+salt "*" cmd.run "cp /mnt/registry/registry-certs/domain.cert /etc/docker/certs.d/node0:5000/ca.crt"
+salt "*" cmd.run "service docker restart"
 ```
 
 ### Deploying the stack of services
