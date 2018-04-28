@@ -210,8 +210,8 @@ Install the following plugins
 
 ### Registry Configuration
 An RSA keey is needed for the local Docker Registry. This can be done with OpenSSL.
-The docker=compose.yaml file for the deployment of CAADE stores in volumes that are monunted
-into the conainter. The domain.key and domain.cert files should be accessible.
+The docker-compose.yaml file for the deployment of CAADE stores in volumes that are monunted
+into the containter. The domain.key and domain.cert files should be accessible.
 
 #### Generating the openssl certs.
 So we need to generate the key and cert in a ./registry_certs directory in the same path of where you run the stack
